@@ -4,9 +4,11 @@
 
 Para entrar, usa **Abrir versión web** en la plantilla compartida de OneDrive. También puedes usar **Copiar enlace privado** y pegarlo en la pantalla de acceso. Guarda el enlace solo donde pueda verlo el equipo.
 
-1. Selecciona los datos y revisa la tarjeta.
-2. Pulsa **Copiar imagen** y pega directamente en el chat con **Ctrl + V** o **⌘ + V**.
-3. Usa **Descargar y copiar** si también quieres conservar el PNG de 1600 × 567 píxeles. **Copiar texto** copia el mensaje editable.
+1. Elige **Despachador** o **Jefe de turno (JT)**. Cada cargo mantiene su propio borrador durante la sesión.
+2. Selecciona el nombre, el saludo, los teléfonos y las zonas. Puedes ajustar las zonas sugeridas para el turno.
+3. Para incluir otro teléfono solo para mensajes, activa **WhatsApp** e ingrésalo. Revisa la imagen y el texto antes de compartirlos. Al cambiar de persona se borra el número opcional.
+4. Pulsa **Copiar imagen** y pega directamente en el chat con **Ctrl + V** o **⌘ + V**.
+5. Usa **Descargar y copiar** si también quieres conservar el PNG de 1600 × 567 píxeles. **Copiar texto** copia el mensaje editable.
 
 La calculadora conserva el carácter referencial de sus resultados.
 
