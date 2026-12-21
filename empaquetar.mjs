@@ -36,7 +36,7 @@ export async function empaquetar(entrada) {
 }
 @media(max-width:804px){#directoryButton .long{display:none}}
 @media(max-width:570px){#directoryButton{width:44px;padding:0}#directoryButton>span{display:none}}
-@media(max-width:420px){.brand span{display:none}}
+@media(max-width:460px){.brand span{display:none}}
 `;
   return html.replace('<title>', () => cabecera + '\n<title>')
     .replace('</style>', () => estilos + '</style>')
