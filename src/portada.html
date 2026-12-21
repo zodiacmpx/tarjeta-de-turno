@@ -4,59 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @@SCRIPTS@@; style-src 'unsafe-inline'; img-src data:; frame-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Tarjeta de turno · Acceso del equipo</title>
+<title>Tarjeta de turno y calculadora</title>
+<meta name="description" content="Prepara la tarjeta y el mensaje del turno. Copia la imagen o descárgala en PNG.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234e1cdb'/%3E%3Cpath d='M7 21v-5a9 9 0 0118 0v6q0 4-8 4M9 16v5m14-5v5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<style id="estilo-inicio">
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.5 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;background:#f6f7fb;color:#191732}
-main{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:26px 16px}
-section{width:min(100%,438px);background:white;border:1px solid #e1e1ee;border-radius:20px;box-shadow:0 12px 40px #281d690b;overflow:hidden}
-.encabezado{display:flex;gap:12px;align-items:center;color:#4d1cda;font-size:15px;font-weight:600;padding:22px 32px;background:#f2efff}
-svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contenido{padding:26px 32px 28px}
-h1{font-size:30px;line-height:1.22;letter-spacing:-.8px;margin:0}
-p{margin:12px 0 22px;color:#51566d}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
-input,button{width:100%;min-height:48px;border-radius:9px;font:inherit}
-input{padding:8px 14px;border:1px solid #afb3c9;color:inherit}
-input::placeholder{color:#656982}
-button{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:15px;padding:8px;border:1px solid #4d1cda;color:white;background:#4d1cda;cursor:pointer;font-weight:600}
-button svg{width:19px}
-button:hover{background:#3710aa}
-:focus-visible{outline:3px solid #4d1cda;outline-offset:3px}
-button:disabled{cursor:wait}
-#aviso{font-size:14px;color:#a31940;margin:12px 0 0}
-#aviso:empty{display:none}
-small{display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#5d6379;margin-top:20px}
-small svg{width:16px;height:16px}
-@media(max-width:430px){.encabezado,.contenido{padding:22px}h1{font-size:27px}}
+<style id="estilo-inicio">@@ESTILO@@</style>
+<style>
+.equipo{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:0 0 32px}
+.equipo button{padding-inline:12px}
+.equipo .quiet{margin:0}
+.equipo p{margin:0;text-align:center}
+.equipo #estadoEquipo{flex-basis:100%}
+.equipo input{max-width:420px}
 </style>
 </head>
 <body>
-<main>
-  <section aria-labelledby="titulo">
-    <div class="encabezado">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-3"/><rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/></svg>
-      Acceso del equipo
-    </div>
-    <div class="contenido">
-      <h1 id="titulo">Tarjeta de turno</h1>
-      <p>Abre la versión web desde el archivo de OneDrive o pega el enlace privado del equipo.</p>
-      <form id="acceso" autocomplete="off">
-        <label for="enlace">Enlace privado</label>
-        <input type="password" id="enlace" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega el enlace completo" maxlength="512" aria-describedby="aviso">
-        <button type="submit">Abrir tarjeta
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-        </button>
-      </form>
-      <p role="alert" id="aviso"></p>
-      <noscript>Activa JavaScript para abrir la tarjeta.</noscript>
-      <small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>El enlace se procesa en tu navegador.</small>
-    </div>
-  </section>
-</main>
+<noscript>Activa JavaScript para usar la tarjeta y la calculadora.</noscript>
+<template id="libre">@@LIBRE@@</template>
+<template id="compartir">
+  <aside class="wrap equipo" aria-label="Acceso del equipo">
+    <button class="secondary" type="button" id="compartirEquipo"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar enlace del equipo</button>
+    <button class="quiet" type="button" id="salirEquipo">Cerrar directorio</button>
+    <p id="estadoEquipo" class="small" role="status">Este enlace incluye el directorio. Compártelo solo con tu equipo.</p>
+    <input id="copiaEquipo" type="text" aria-label="Enlace del equipo" readonly autocomplete="off" spellcheck="false" hidden>
+  </aside>
+</template>
 <script type="application/octet-stream" id="paquete">@@PAQUETE@@</script>
 <script>@@ACCESO@@</script>
 </body>
