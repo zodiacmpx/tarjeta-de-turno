@@ -1,37 +1,44 @@
-import { createHash, webcrypto } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const normalizar = s => s.replace(/\r\n?/g, '\n');
 const recurso = async nombre => normalizar(await readFile(new URL('./src/' + nombre, import.meta.url), 'utf8'));
 const huella = js => "'sha256-" + createHash('sha256').update(js).digest('base64') + "'";
 
-function scriptsDe(html) {
-  const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi), m => m[1]);
-  if (!scripts.length || scripts.length !== (html.match(/<script\b/gi) ?? []).length) {
-    throw new Error('Se requieren scripts integrados sin atributos.');
+// La entrada es la plantilla autónoma con el directorio público.
+// No incorporar credenciales, enlaces antiguos ni archivos de distribución.
+export async function empaquetar(entrada) {
+  const html = normalizar(entrada);
+  if (/#v1\.|@@|id="openWeb"|id="paquete"|id="copyLink"/.test(html) || !html.includes('id="directory"')) {
+    throw Error('Se necesita la plantilla pública limpia.');
   }
-  return scripts;
-}
-
-// La versión libre se puede leer sin un enlace de equipo. La versión con
-// directorio siempre viaja cifrada, junto a los controles de acceso.
-export async function empaquetar(entrada, bytes, publica) {
-  if (bytes.length !== 32) throw new Error('Se necesita una clave de 256 bits.');
-  const html = normalizar(entrada), libre = normalizar(publica);
-  const cuerpo = libre.match(/<body>([\s\S]+)<\/body>/)?.[1];
-  const estilo = libre.match(/<style>([\s\S]+?)<\/style>/)?.[1];
-  if (!cuerpo || !estilo || !cuerpo.includes('id="publicHelp"') ||
-      /id="(?:name|directory|openWeb)"|FULL_NAMES|#v1\./.test(libre)) throw new Error('Revisa la versión libre.');
-  const portada = await recurso('portada.html');
+  const boton = await recurso('portada.html');
   const acceso = await recurso('acceso.js');
-  const iv = webcrypto.getRandomValues(new Uint8Array(12));
-  const clave = await webcrypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['encrypt']);
-  const cifrado = await webcrypto.subtle.encrypt({name: 'AES-GCM', iv}, clave, Buffer.from(html));
-  const paquete = Buffer.concat([iv, Buffer.from(cifrado)]).toString('base64');
-  const firmas = new Set([acceso, ...scriptsDe(libre), ...scriptsDe(html)].map(huella));
-  return portada.replace('@@SCRIPTS@@', [...firmas].join(' '))
-    .replace('@@ESTILO@@', () => estilo)
-    .replace('@@LIBRE@@', () => cuerpo)
-    .replace('@@PAQUETE@@', paquete)
-    .replace('@@ACCESO@@', () => acceso);
+  const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi), m => m[1]);
+  if (scripts.length !== 2 || scripts.length !== (html.match(/<script\b/gi) ?? []).length) {
+    throw Error('Revisa los scripts integrados.');
+  }
+  const firmas = [acceso,...scripts].map(huella).join(' ');
+  const cabecera = `<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Tarjeta de turno y calculadora de operación. Elige tu nombre, teléfonos y zonas para generar la imagen y el mensaje de WhatsApp.">
+<link rel="canonical" href="https://zodiacmpx.github.io/tarjeta-de-turno/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${firmas}; style-src 'unsafe-inline'; img-src data:; frame-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script>${acceso}</script>`;
+  const estilos = `
+.share-turn{display:flex;align-items:center}
+#copyLink{color:var(--purple);border-color:#d6cef7}
+.bar{position:relative}
+.share-feedback{position:absolute;right:0;top:calc(100% + 6px);width:min(100%,310px);background:white;color:var(--ink);padding:14px 16px;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #24124621;z-index:10;font-size:14px;line-height:1.45}
+#shareAddress{margin-top:8px}
+@media(max-width:955px){
+  #copyLink{width:44px;padding:0}
+  #copyLink span{display:none}
+}
+@media(max-width:804px){#directoryButton .long{display:none}}
+@media(max-width:570px){#directoryButton{width:44px;padding:0}#directoryButton>span{display:none}}
+@media(max-width:420px){.brand span{display:none}}
+`;
+  return html.replace('<title>', () => cabecera + '\n<title>')
+    .replace('</style>', () => estilos + '</style>')
+    .replace('<div class="header-tools">', inicio => inicio + '\n' + boton);
 }

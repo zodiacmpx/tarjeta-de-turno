@@ -1,24 +1,21 @@
 # Tarjeta de turno
 
-[**Abrir tarjeta y calculadora**](https://zodiacmpx.github.io/tarjeta-de-turno/)
+[**Abrir la tarjeta y la calculadora**](https://zodiacmpx.github.io/tarjeta-de-turno/)
 
-La tarjeta se abre directamente, sin cuenta ni contraseña. Elige **Despachador** o **Jefe de turno (JT)**. Escribe tu nombre, teléfono y las zonas que cubres. Puedes añadir un segundo teléfono y WhatsApp.
+La página abre directamente el formulario con el directorio. No necesitas una cuenta, una contraseña ni OneDrive.
 
-- **Copiar imagen** deja el PNG listo para pegar en el chat.
-- **Descargar y copiar** también guarda la imagen de 1600 × 567 píxeles.
-- **Copiar texto** copia el mensaje que aparece debajo de la imagen. Puedes editarlo antes de copiar.
-- **Calculadora** abre los cálculos de operación. Los resultados son referenciales.
+1. Elige **Despachador** o **Jefe de turno (JT)**.
+2. Selecciona tu nombre, el saludo, los teléfonos y las zonas del turno.
+3. Si quieres recibir mensajes en otro número, activa **WhatsApp** y escríbelo.
+4. Revisa la tarjeta y pulsa **Copiar imagen** para pegarla en el chat. **Descargar y copiar** también guarda un PNG de 1600 × 567 píxeles.
+5. Puedes editar el mensaje antes de pulsar **Copiar texto**.
 
-## Directorio del equipo
+Para compartir la herramienta usa **Copiar enlace** en la parte superior. Copia la dirección pública sin enviar los datos que escribiste en el formulario. Los enlaces anteriores también abren la tarjeta.
 
-Abre el enlace que recibiste del equipo para seleccionar directamente nombres, teléfonos y zonas. Los enlaces anteriores siguen funcionando. Si recibiste un enlace incompleto, puedes llenar los datos a mano.
+**Calculadora** abre los cálculos de operación. Los resultados son referenciales.
 
-Para compartir el acceso al directorio con otro miembro del equipo, pulsa **Copiar enlace del equipo** al pie de la página. La dirección de la barra del navegador abre el formulario sin directorio. Cualquier persona que obtenga el enlace del equipo puede abrir la lista, por lo que debes compartirlo solo con quienes la usan.
+## Datos y mantenimiento
 
-El enlace se procesa en el navegador. La página retira la clave de la barra de direcciones y permite recargar la misma pestaña mediante el almacenamiento de sesión. Si el navegador bloquea ese almacenamiento, vuelve a abrir el enlace original para recuperar la lista. En equipos compartidos, pulsa **Cerrar directorio** al terminar para borrar el acceso de esa pestaña y volver al formulario libre.
+El directorio de nombres y teléfonos de turno es público. Los cambios del formulario y el WhatsApp opcional se procesan en el navegador de cada persona. El sitio no los guarda en el directorio.
 
-## Mantenimiento
-
-La rama `main` se publica desde la raíz. La función `empaquetar(entrada, bytes, publica)` genera `index.html` con el formulario libre, la aplicación interna cifrada con AES-GCM y las instrucciones de apertura. La versión libre debe estar limpia de datos internos.
-
-Conserva la clave de 32 bytes, los enlaces de equipo y la plantilla interna fuera del repositorio. Antes de publicar, verifica los archivos preparados y prueba ambos enlaces, la recarga y el pegado del PNG.
+GitHub Pages publica la raíz de la rama `main`. La función `empaquetar(entrada)` recibe la plantilla autónoma, agrega el botón de enlace y genera `index.html`. Antes de publicar, comprueba que el archivo solo contenga los datos autorizados y que funcionen la apertura directa y el pegado del PNG.
