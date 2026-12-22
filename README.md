@@ -5,9 +5,9 @@
 La página abre directamente el formulario con el directorio. No necesitas una cuenta, una contraseña ni OneDrive.
 
 1. Elige **Despachador** o **Jefe de turno (JT)**.
-2. Selecciona tu nombre, el saludo, los teléfonos y las zonas del turno.
-3. Si quieres recibir mensajes en otro número, activa **WhatsApp** y escríbelo.
-4. Revisa la tarjeta y pulsa **Copiar imagen** para pegarla en el chat. **Descargar y copiar** también guarda un PNG de 1600 × 567 píxeles.
+2. Selecciona tu nombre, el saludo y las zonas. Elige **Anexo**, **Alto**, **Ambos** o **Fono** para el teléfono principal. La opción **Fono** permite escribir un número completo.
+3. Suma líneas con **+ Anexo**, **+ Alto** o **+ Fono**. Para incluir varios números de mensajes, activa **WhatsApp** y pulsa **+ Otro WhatsApp**. La **×** quita una fila. En el directorio puedes marcar **Agregar sin reemplazar el principal**.
+4. Revisa la tarjeta y pulsa **Copiar imagen** para pegarla en el chat. **Descargar y copiar** también guarda un PNG de 1600 píxeles de ancho. A partir del cuarto número, la tarjeta crece en altura para mostrar las líneas adicionales.
 5. Puedes editar el mensaje antes de pulsar **Copiar texto**.
 
 Para compartir la herramienta usa **Copiar enlace** en la parte superior. Copia la dirección pública sin enviar los datos que escribiste en el formulario. Los enlaces anteriores también abren la tarjeta.

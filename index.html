@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="Tarjeta de turno y calculadora de operación. Elige tu nombre, teléfonos y zonas para generar la imagen y el mensaje de WhatsApp.">
 <link rel="canonical" href="https://zodiacmpx.github.io/tarjeta-de-turno/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OlKcjGPCR4wDnqbMeE3Bldj9OyWG/C2KtnvsikOu4+Q=' 'sha256-ertsf+4PKeY7x7LghkXQm1wEH+BEq2xN1JFkaGUqFxk=' 'sha256-f+PFhCy+VKzZ+Nto1cUVjKNlmSAsLzwuw+PoIAfIdHQ='; style-src 'unsafe-inline'; img-src data:; frame-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OlKcjGPCR4wDnqbMeE3Bldj9OyWG/C2KtnvsikOu4+Q=' 'sha256-hImbJAhXq+xAYmpjKg9mw2+iRX/ghodmO4/TykfKGvw=' 'sha256-f+PFhCy+VKzZ+Nto1cUVjKNlmSAsLzwuw+PoIAfIdHQ='; style-src 'unsafe-inline'; img-src data:; frame-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script>(() => {
   'use strict';
   // Los marcadores y mensajes anteriores siguen llegando a esta página.
@@ -271,7 +271,7 @@ dialog[open]{display:flex;flex-direction:column}
 #zoom.guided .enlarged img{min-width:0;border-radius:7px;box-shadow:0 2px 8px #23144a12}
 #copySheet{position:relative;aspect-ratio:1600/567;width:100%;overflow:hidden;background:white;border-radius:6px}
 #copySheet:focus-within{outline:3px solid var(--purple);outline-offset:3px}
-#copySheet iframe{display:block;width:1600px;height:567px;position:absolute;left:0;top:0;transform-origin:0 0;border:0}
+#copySheet iframe{display:block;width:1600px;position:absolute;left:0;top:0;transform-origin:0 0;border:0}
 #viewerAdvice{padding:10px var(--pad);font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:12px}
 #viewerAdvice button{flex:none;color:var(--purple);padding-inline:12px}
 #zoom.snip{width:min(1640px,96vw,max(320px,calc(262vh - 510px)))}
@@ -407,6 +407,29 @@ dialog[open]{display:flex;flex-direction:column}
   .message-head label{font-size:15px}
   #copyText{padding-inline:7px;white-space:nowrap}
   #copyText svg{display:none}
+}
+.phones .modes span{min-height:44px;font-size:14px}
+.phones{min-width:0}
+.add-contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.add-contact{min-height:44px;font-size:14px;font-weight:600;border:1px solid #d6cef7;color:var(--purple);gap:5px;background:white}
+.add-contact svg{width:16px;height:16px;stroke-width:2.3}
+.add-contact:hover{background:var(--wash);border-color:#aa96f2}
+#whatsappEntry .add-contact{margin-top:10px;width:100%;color:#10613f;border-color:#99c7b0}
+#whatsappEntry .add-contact:hover{background:#e8f7ef}
+.extra-contact{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;margin-top:12px;align-items:center}
+.extra-contact>label,.extra-contact>.hint,.extra-contact>.error,.extra-contact>.manual-phone{grid-column:1/-1;margin:0}
+.extra-contact .control{min-width:0}
+.extra-contact select{padding-left:11px;padding-right:31px}
+.extra-contact .control svg:last-child{right:9px;width:17px}
+.extra-contact .remove-contact{color:var(--muted);border:1px solid var(--line);background:#fff;min-height:46px}
+.remove-contact:hover,.remove-contact:focus-visible{color:var(--danger);background:#fff5f6;border-color:#efbbc7}
+.directory-add{margin:6px 0 0;display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.directory-add input{min-height:0;width:18px;height:18px;flex:none;accent-color:var(--purple)}
+.preview.many{position:static}
+.preview.many #whatsappText{max-height:clamp(320px,55dvh,500px)}
+@media(max-width:385px){
+  .phones .modes span,.add-contact{font-size:13px}
+  .add-contact{gap:2px}
 }
 /* Calculadora lateral. Los selectores y los estilos quedan separados de la tarjeta. */
 html{scroll-padding-top:86px}
@@ -548,6 +571,7 @@ header{position:sticky;top:0;z-index:3}
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M6 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 7h4m-4 5h4m-4 5h4"/><circle cx="12.5" cy="9.2" r="2.1"/><path d="M9 16c0-3.8 7-3.8 7 0"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.2 8"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.8c0-6.4 15-6.4 15 0V21"/></symbol>
@@ -640,11 +664,12 @@ header{position:sticky;top:0;z-index:3}
         </div>
         <div class="phones">
           <fieldset>
-            <legend>Teléfono de turno</legend>
+            <legend>Teléfono principal</legend>
             <div class="modes">
               <label><input type="radio" name="contact" value="anexo" checked><span>Anexo</span></label>
               <label><input type="radio" name="contact" value="alto"><span>Alto</span></label>
               <label><input type="radio" name="contact" value="ambos"><span>Ambos</span></label>
+              <label><input type="radio" name="contact" value="fono"><span>Fono</span></label>
             </div>
           </fieldset>
           <div class="numbers" id="numbers">
@@ -678,6 +703,17 @@ header{position:sticky;top:0;z-index:3}
           </div>
           <p class="error" id="extError" hidden></p>
           <p class="error" id="altoError" hidden></p>
+          <div id="phoneEntry" class="field" hidden>
+            <label for="directPhone">Número completo</label>
+            <input id="directPhone" type="tel" inputmode="tel" autocomplete="off" aria-describedby="directError" placeholder="8 o 9 dígitos, con o sin +56">
+            <p id="directError" class="error" hidden></p>
+          </div>
+          <div id="extraPhones"></div>
+          <div class="add-contacts" role="group" aria-label="Agregar otro teléfono">
+            <button type="button" class="add-contact" data-add="anexo" aria-label="Agregar anexo"><svg aria-hidden="true"><use href="#i-plus"/></svg>Anexo</button>
+            <button type="button" class="add-contact" data-add="alto" aria-label="Agregar Alto"><svg aria-hidden="true"><use href="#i-plus"/></svg>Alto</button>
+            <button type="button" class="add-contact" data-add="fono" aria-label="Agregar fono"><svg aria-hidden="true"><use href="#i-plus"/></svg>Fono</button>
+          </div>
           <div class="wa-option">
             <label class="wa-toggle" for="includeWhatsapp">
               <svg aria-hidden="true"><use href="#i-chat"/></svg>
@@ -689,6 +725,8 @@ header{position:sticky;top:0;z-index:3}
               <input id="whatsappNumber" type="tel" autocomplete="off" inputmode="tel" placeholder="Ej. 9 1234 5678" aria-describedby="waHint waError">
               <p id="waHint" class="hint">Se mostrará en la tarjeta y en el texto.</p>
               <p class="error" id="waError" role="status" hidden></p>
+              <div id="extraWhatsapp"></div>
+              <button type="button" class="add-contact" data-add="whatsapp" aria-label="Agregar otro WhatsApp"><svg aria-hidden="true"><use href="#i-plus"/></svg>Otro WhatsApp</button>
             </div>
           </div>
         </div>
@@ -718,7 +756,7 @@ header{position:sticky;top:0;z-index:3}
         <img id="cardPng" width="1600" height="567" alt="Tarjeta de turno" hidden>
       </div>
       <div class="toolbar">
-        <span class="format">PNG · 1600 × 567 px</span>
+        <span class="format" id="format">PNG · 1600 × 567 px</span>
         <div class="actions">
           <button class="primary" type="button" id="copy" disabled><svg aria-hidden="true"><use href="#i-copy"/></svg>Copiar imagen</button>
           <a class="secondary" id="download" role="link" download="CCDSur.png" aria-disabled="true"><svg aria-hidden="true"><use href="#i-download"/></svg><span id="downloadLabel">Descargar PNG</span></a>
@@ -814,7 +852,7 @@ header{position:sticky;top:0;z-index:3}
   <div class="searchbox">
     <label class="visually-hidden" for="search">Buscar por número, nombre o zona</label>
     <div class="control"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="search" placeholder="Buscar anexo, Alto, nombre o zona" autocomplete="off"></div>
-    <p class="hint">Elige un número para la tarjeta. Puedes combinar un anexo y un Alto.</p>
+    <label class="directory-add"><input type="checkbox" id="directoryAdd">Agregar sin reemplazar el principal</label>
   </div>
   <div id="results"></div>
   <p class="small" role="status" id="empty" hidden>No hay coincidencias. Prueba con otro nombre o número.</p>
@@ -972,15 +1010,22 @@ function checkAreas(areas) {
 function rememberRole() {
   const values = {};
   for (const field of editor.querySelectorAll('select,input[id],textarea')) {
+    if (field.closest('.extra-contact')) continue;
     values[field.id] = field.type === 'checkbox' ? field.checked : field.value;
   }
   drafts.set(isChief, {
     values, contact:contactMode.value, zonesEdited, extensionEdited,
+    extra: extraRows().map(row => ({
+      kind:row.dataset.kind, value:row.querySelector('.contact-value').value,
+      manual:row.querySelector('.manual-phone input')?.value
+    })),
     areas:[...$('zones').querySelectorAll('input:checked')].map(box => box.value),
     message:textBox.value
   });
 }
 function prepareRole(saved) {
+  $('extraPhones').replaceChildren();
+  $('extraWhatsapp').replaceChildren();
   editor.reset();
   zonesEdited = extensionEdited = false;
   if (isChief) {
@@ -994,6 +1039,7 @@ function prepareRole(saved) {
       else field.value = value;
     }
     contactMode.value = saved.contact;
+    for (const data of saved.extra) addNumber(data.kind, data.value, data.manual);
     checkAreas(saved.areas);
     zonesEdited = saved.zonesEdited;
     extensionEdited = saved.extensionEdited;
@@ -1030,7 +1076,18 @@ $('allCoverage').addEventListener('click', () => {
 const simplify = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^a-z0-9]+/g,' ').trim();
 function chooseNumber(field, number) {
+  const kind = field === extension ? 'anexo' : 'alto';
+  if ($('directoryAdd').checked) {
+    const open = extraRows().find(row => row.dataset.kind === kind && !row.querySelector('.contact-value').value);
+    const target = open ? open.querySelector('.contact-value') : addNumber(kind);
+    target.value = number;
+    $('directory').close();
+    update();
+    target.focus();
+    return;
+  }
   field.value = number;
+  if (contactMode.value === 'fono') contactMode.value = kind;
   if (field === extension) extensionEdited = true;
   if (field === alto && contactMode.value === 'anexo') {
     contactMode.value = extension.value ? 'ambos' : 'alto';
@@ -1058,7 +1115,7 @@ function filterDirectory() {
     }
     const button = make('button', '', 'entry');
     button.type = 'button';
-    button.setAttribute('aria-pressed', String(contactMode.value !== 'alto' && extension.value === id));
+    button.setAttribute('aria-pressed', String(selectedDirectory.anexo.has(id)));
     button.append(make('b', number), make('span', label), make('span', note || 'Sin indicación', 'small'));
     button.addEventListener('click', () => chooseNumber(extension,id));
     list.append(button);
@@ -1070,7 +1127,7 @@ function filterDirectory() {
     const button = make('button',number,'entry');
     button.type = 'button';
     button.setAttribute('aria-label','Alto ' + number);
-    button.setAttribute('aria-pressed', String(contactMode.value !== 'anexo' && alto.value === number));
+    button.setAttribute('aria-pressed', String(selectedDirectory.alto.has(number)));
     button.addEventListener('click', () => chooseNumber(alto,number));
     group.append(button);
     count++;
@@ -1082,6 +1139,7 @@ function filterDirectory() {
 }
 $('directoryButton').addEventListener('click', () => {
   $('search').value = '';
+  $('directoryAdd').checked = false;
   filterDirectory();
   $('directory').showModal();
   $('search').focus();
@@ -1127,10 +1185,55 @@ function label(str,x,y,size,color,bold = false,align = 'left') {
   ctx.fillStyle = color;
   ctx.fillText(str,x,y);
 }
-function drawFrame(numbers) {
+function resizeCard(numbers) {
+  const rows = numbers.length > 3 ? Math.ceil((numbers.length-1)/3) : 0;
+  const height = 567 + rows * 150;
+  if (canvas.height !== height) {
+    canvas.height = height;
+    cardPng.height = height;
+    $('format').textContent = 'PNG · ' + canvas.width + ' × ' + height + ' px';
+    document.querySelector('.preview').classList.toggle('many',rows>1);
+  }
+  return rows;
+}
+function drawExtraContacts(numbers, rows) {
+  const margin = isChief ? 42 : 54;
+  const gap = 16;
+  let offset = 0;
+  for (let row=0; row<rows; row++) {
+    const cols = Math.ceil((numbers.length - offset) / (rows-row));
+    const width = (canvas.width-2*margin-(cols-1)*gap)/cols;
+    const top = (isChief ? 550 : 532) + row * 150;
+    for (let col=0; col<cols; col++) {
+      const line = numbers[offset++];
+      const x = margin + col * (width+gap);
+      const mid = x + width/2;
+      rounded(x,top,width,132,28,isChief ? '#371075' : '#f2effc');
+      const color = isChief ? '#ffda73' : VIOLET;
+      const titleSize = fittedSize(line.title,width-80,31,22) || 22;
+      font(titleSize,true);
+      const start = mid - (ctx.measureText(line.title).width + 40)/2;
+      ctx.save();
+      ctx.translate(start,top+19);
+      ctx.scale(1.22,1.22);
+      for (const segment of $(line.whatsapp ? 'i-chat' : 'i-phone').querySelectorAll('path')) {
+        path(segment.getAttribute('d'),color,+segment.getAttribute('stroke-width') || 2);
+      }
+      ctx.restore();
+      label(line.title,start+40,top+44,titleSize,color,true);
+      const value = line.value || 'Por definir';
+      const size = fittedSize(value,width-32,53,26) || 26;
+      label(value,mid,top+88+size*.33,size,isChief ? '#ffffff' : INK,true,'center');
+    }
+  }
+}
+function drawFrame(all) {
+  const rows = resizeCard(all);
+  const numbers = rows ? [all[0]] : all;
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0,0,1600,567);
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  if (rows) drawExtraContacts(all.slice(1),rows);
   // Cintas y encabezado corporativo, con las proporciones originales del logotipo.
   if (isChief) {
     path('M1148 0H1600V178C1386 173 1234 110 1148 0Z','#efc253');
@@ -1174,7 +1277,7 @@ function drawFrame(numbers) {
   rounded(86,349,29,50,12,'#ffffff');
   rounded(183,349,29,50,12,'#ffffff');
   rounded(139,410,36,22,11,'#ffffff');
-  if (numbers.some(line => line.whatsapp)) {
+  if (numbers.length === 3 || numbers.some(line => line.whatsapp)) {
     path('M1084 230V492','#c1b1e9',3);
     drawContacts(numbers);
     return;
@@ -1186,19 +1289,21 @@ function drawFrame(numbers) {
       const y = 228 + 134 * index;
       label(title,1315,y+31,35,INK,true,'center');
       rounded(1117,y+43,395,78,23,VIOLET);
-      label(value || 'Por definir',1314.5,y+101,value ? 55 : 40,'#ffffff',true,'center');
+      label(value || 'Por definir',1314.5,y+101,value ? fittedSize(value,370,55,24) : 40,'#ffffff',true,'center');
     });
     return;
   }
   const {title,value} = numbers[0];
+  font(42,true);
+  const start = 1314.5 - (ctx.measureText(title).width+64)/2;
   ctx.save();
-  ctx.translate(1241,271);
+  ctx.translate(start,271);
   ctx.scale(2.05,2.05);
   path($('i-phone').querySelector('path').getAttribute('d'),VIOLET,2.2);
   ctx.restore();
-  label(title,1305,310,42,INK,true);
+  label(title,start+64,310,42,INK,true);
   rounded(1125,339,379,105,32,VIOLET);
-  label(value || 'Por definir',1314.5,411,value ? (title === 'Alto' ? 60 : 63) : 45,'#ffffff',true,'center');
+  label(value || 'Por definir',1314.5,411,value ? fittedSize(value,350,title === 'Alto' ? 60 : 63,24) : 45,'#ffffff',true,'center');
 }
 
 function fittedSize(str, width, start, minimum) {
@@ -1217,7 +1322,7 @@ function drawContacts(numbers) {
   const first = 362 - (numbers.length-1)*step/2;
   numbers.forEach(({title, value, whatsapp},index) => {
     const y = first + index*step;
-    const labelSize = whatsapp ? 27 : single ? 39 : triple ? 29 : 34;
+    const labelSize = fittedSize(title,360,whatsapp ? 27 : single ? 39 : triple ? 29 : 34,20) || 20;
     const labelY = y - (single ? 44 : triple ? 12 : 21);
     const iconSize = single ? 45 : 32;
     font(labelSize,true);
@@ -1233,7 +1338,7 @@ function drawContacts(numbers) {
     label(title,start+iconSize+12,labelY,labelSize,highlight,true);
     if (single) rounded(center-196,y-14,392,100,25,'#ffda73');
     const text = value || 'Por definir';
-    const size = fittedSize(text, single ? 360 : 410, !value ? 36 : single ? 63 : triple ? 44 : 54, 26);
+    const size = fittedSize(text, single ? 360 : 410, !value ? 36 : single ? 63 : triple ? 44 : 54, 24);
     label(text,center,y+(single ? 36 : triple ? 19 : 23)+size*.34,size,single ? '#30105e' : ink,true,'center');
     if (index) {
       const lineY = y-step/2;
@@ -1301,8 +1406,8 @@ function error(field, id, description) {
   if (description) field.setAttribute('aria-invalid','true');
   else field.removeAttribute('aria-invalid');
 }
-function extensionDigits() {
-  const digits = $('customExtension').value.trim().replace(/[\s()-]/g,'');
+function extensionDigits(input = $('customExtension')) {
+  const digits = input.value.trim().replace(/[\s()-]/g,'');
   return digits.startsWith(PREFIX) && digits.length === PREFIX.length + 4 ? digits.slice(PREFIX.length) : digits;
 }
 function cleanName() {
@@ -1342,7 +1447,8 @@ function restoreText() {
 function generateMessage(greet, name, towns, numbers) {
   const area = towns.length === 1 ? 'la zona de ' : 'las zonas de ';
   const role = isChief ? 'jefe de turno' : DISPATCHERS_F.has(employee.value) ? 'despachadora de turno' : 'despachador de turno';
-  const contacts = numbers.map((line,i) => (line.whatsapp ? '\n' : i ? ' · ' : '') + line.title + ': ' + line.value).join('');
+  const multiline = numbers.length > 3 || numbers.some(n => n.repeated);
+  const contacts = numbers.map((line,i) => (i ? (line.whatsapp || multiline ? '\n' : ' · ') : '') + line.title + ': ' + line.value).join('');
   const separator = isChief || numbers.length > 1 ? '.\n' : '. ';
   const next = name && numbers.every(line => line.value) && towns.length
     ? greet + ', ' + name + ', ' + role + ' para ' + area + zoneList.format(towns) + separator + contacts
@@ -1388,49 +1494,182 @@ $('copyText').addEventListener('click', async () => {
       'El visor bloqueó la copia. Con el texto seleccionado, presiona ' + (apple ? '⌘' : 'Ctrl') + ' + C.';
   }
 });
-function whatsappNumber() {
-  const compact = waInput.value.trim().replace(/[\s().-]/g,'');
+function phoneNumber(input, whatsapp) {
+  const compact = input.value.trim().replace(/[\s().-]/g,'');
   // Conservar la cantidad de dígitos ingresados, incluso en formatos antiguos.
   const local = compact.match(/^(\+?56)?(\d{8,9})$/);
   if (local) {
     const digits = local[2];
     const groups = digits.length === 9 ? digits[0] + ' ' + digits.slice(1,5) + ' ' + digits.slice(5)
       : digits[0] === '9' ? '9 ' + digits.slice(1) : digits.slice(0,4) + ' ' + digits.slice(4);
+    if (!whatsapp && !local[1]) return digits;
     return (local[1] ? '+56 ' : '') + groups;
   }
   return /^\+(?!56)[1-9]\d{7,14}$/.test(compact) ? compact : '';
 }
+const contactTitles = {anexo:'Anexo',alto:'Alto',fono:'Fono',whatsapp:'WhatsApp'};
+const selectedDirectory = {anexo:new Set(),alto:new Set()};
+const extraRows = () => [...editor.querySelectorAll('.extra-contact')];
+let extraSequence = 0;
+
+function addNumber(kind, value = '', custom = '') {
+  const row = make('div','','extra-contact');
+  row.dataset.kind = kind;
+  const id = 'extra-' + (++extraSequence);
+  const label = make('label');
+  label.htmlFor = id;
+  const list = kind === 'anexo' ? extension : kind === 'alto' ? alto : null;
+  const input = list ? list.cloneNode(true) : make('input');
+  input.className = 'contact-value';
+  input.id = id;
+  input.value = value;
+  input.setAttribute('aria-describedby', id + '-error');
+  row.append(label);
+  if (list) {
+    const control = make('div','','control');
+    control.append(input, list.parentElement.querySelector('svg:last-child').cloneNode(true));
+    row.append(control);
+  } else {
+    input.type = 'tel';
+    input.inputMode = 'tel';
+    input.autocomplete = 'off';
+    input.placeholder = '8 o 9 dígitos, con o sin +56';
+    row.append(input);
+  }
+  const remove = make('button','','remove-contact');
+  remove.type = 'button';
+  remove.append($('zoom').querySelector('.close svg').cloneNode(true));
+  remove.addEventListener('click', () => {
+    const next = row.nextElementSibling || row.previousElementSibling;
+    row.remove();
+    update();
+    const focus = next?.querySelector('.contact-value') || editor.querySelector('[data-add="' + kind + '"]');
+    focus.focus({preventScroll:true});
+  });
+  row.append(remove);
+  if (kind === 'anexo') {
+    const manual = make('div','','manual-phone');
+    const code = make('input');
+    code.type = 'tel';
+    code.inputMode = 'numeric';
+    code.autocomplete = 'off';
+    code.placeholder = '4 dígitos';
+    code.value = custom;
+    code.setAttribute('aria-describedby',id + '-error');
+    manual.append(make('span',PREFIX),code);
+    row.append(manual, make('p','','hint'));
+  }
+  const status = make('p','','error');
+  status.id = id+'-error';
+  row.append(status);
+  $(kind === 'whatsapp' ? 'extraWhatsapp' : 'extraPhones').append(row);
+  return input;
+}
+
+for (const button of editor.querySelectorAll('[data-add]')) {
+  button.addEventListener('click', () => {
+    const input = addNumber(button.dataset.add);
+    update();
+    input.focus();
+  });
+}
+
 function selectedNumbers() {
-  const useExtension = contactMode.value !== 'alto';
-  const useAlto = contactMode.value !== 'anexo';
-  const manual = useExtension && extension.value === OTHER;
-  const code = manual ? extensionDigits() : extension.value;
-  const chosen = linesById.get(code);
-  const digits = chosen?.number || code;
-  const phone = /^[0-9]{4}$/.test(digits) ? PREFIX + digits : '';
-  $('numbers').classList.toggle('both', useAlto && useExtension);
-  $('extensionField').hidden = $('phoneInfo').hidden = !useExtension;
-  $('altoField').hidden = !useAlto;
-  $('extensionEntry').hidden = !manual;
-  $('phoneLabel').textContent = useAlto ? 'Anexo' : 'Fono';
-  $('phone').textContent = phone || '—';
-  $('note').textContent = chosen?.note || (phone ? 'Sin indicación' : '');
-  $('note').className = 'call-state ' + (chosen?.note === REC ? 'record' : chosen?.note ? 'free' : '');
-  extension.removeAttribute('aria-invalid');
-  $('customExtension').removeAttribute('aria-invalid');
-  error(manual ? $('customExtension') : extension, 'extError', !useExtension || phone ? '' :
-    manual ? 'Ingresa los 4 dígitos del anexo.' : 'Selecciona el anexo de este turno.');
-  error(alto, 'altoError', useAlto && !alto.value ? 'Selecciona un número Alto.' : '');
-  const numbers = [];
-  if (useExtension) numbers.push({title:useAlto ? 'Anexo' : 'Fono',value:phone});
-  if (useAlto) numbers.push({title:'Alto',value:alto.value});
+  const mode = contactMode.value;
+  const mainExt = mode === 'anexo' || mode === 'ambos';
+  const mainAlto = mode === 'alto' || mode === 'ambos';
+  $('numbers').hidden = mode === 'fono';
+  $('numbers').classList.toggle('both',mode === 'ambos');
+  $('extensionField').hidden = $('phoneInfo').hidden = !mainExt;
+  $('altoField').hidden = !mainAlto;
+  $('phoneEntry').hidden = mode !== 'fono';
+  $('extensionEntry').hidden = !mainExt || extension.value !== OTHER;
   $('whatsappEntry').hidden = !waToggle.checked;
-  const mobile = waToggle.checked ? whatsappNumber() : '';
-  error(waInput,'waError',waToggle.checked && waInput.value.trim() && !mobile ?
-    'Ingresa 8 o 9 dígitos, con o sin +56, o desactiva WhatsApp.' : '');
-  $('waHint').textContent = mobile ? 'Se mostrará en la tarjeta y en el texto.' :
-    'Ingresa el número o desactiva WhatsApp para poder copiar.';
-  if (waToggle.checked) numbers.push({title:'WhatsApp (solo mensajes)',value:mobile,whatsapp:true});
+  $('phoneLabel').textContent = mainAlto ? 'Anexo' : 'Fono';
+  selectedDirectory.anexo.clear();
+  selectedDirectory.alto.clear();
+  for (const [field,err] of [[extension,'extError'],[alto,'altoError'],[$('directPhone'),'directError'],[waInput,'waError']]) {
+    if (!field.closest('[hidden]')) continue;
+    error(field,err,'');
+  }
+  const items = [];
+  const append = (kind,input,err,manual,row) => items.push({kind,input,err,manual,row});
+  if (mainExt) append('anexo',extension,'extError',$('customExtension'));
+  if (mainAlto) append('alto',alto,'altoError');
+  if (mode === 'fono') append('fono',$('directPhone'),'directError');
+  const extras = extraRows();
+  const addRow = row => append(row.dataset.kind,row.querySelector('.contact-value'),row.querySelector('.error').id,row.querySelector('.manual-phone input'),row);
+  for (const row of extras) if (row.dataset.kind !== 'whatsapp') addRow(row);
+  if (waToggle.checked) {
+    append('whatsapp',waInput,'waError');
+    for (const row of extras) if (row.dataset.kind === 'whatsapp') addRow(row);
+  }
+
+  const counts = {anexo:0,alto:0,fono:0,whatsapp:0};
+  const seen = new Set();
+  const numbers = [];
+  for (const {kind,input,err,manual,row} of items) {
+    const whatsapp = kind === 'whatsapp';
+    const index = ++counts[kind];
+    const title = contactTitles[kind] + (index > 1 ? ' '+index : '');
+    if (row) {
+      row.querySelector('label').textContent = title;
+      row.querySelector('.remove-contact').setAttribute('aria-label','Quitar ' + title);
+    }
+    let value = '', warning = '', target = input;
+    if (kind === 'anexo') {
+      const other = input.value === OTHER;
+      const code = other ? extensionDigits(manual) : input.value;
+      const chosen = linesById.get(code);
+      const digits = chosen?.number || code;
+      if (chosen) selectedDirectory.anexo.add(code);
+      if (/^[0-9]{4}$/.test(digits)) value = PREFIX + digits;
+      else warning = other ? 'Ingresa los 4 dígitos del anexo.' : 'Selecciona un anexo.';
+      input.removeAttribute('aria-invalid');
+      manual.removeAttribute('aria-invalid');
+      if (other) target = manual;
+      if (row) {
+        manual.parentElement.hidden = !other;
+        manual.setAttribute('aria-label','4 dígitos de ' + title);
+        const hint = row.querySelector('.hint');
+        hint.hidden = !value;
+        hint.textContent = value ? 'Fono ' + value + (chosen?.note ? ' · '+chosen.note : '') : '';
+      } else {
+        $('phone').textContent = value || '—';
+        $('note').textContent = chosen?.note || (value ? 'Sin indicación' : '');
+        $('note').className = 'call-state ' + (chosen?.note === REC ? 'record' : chosen?.note ? 'free' : '');
+      }
+    } else if (kind === 'alto') {
+      value = input.value;
+      if (value) selectedDirectory.alto.add(value);
+      else warning = 'Selecciona un número Alto.';
+    } else {
+      value = phoneNumber(input,whatsapp);
+      if (!value) warning = 'Ingresa 8 o 9 dígitos, con o sin +56.';
+      if (input === waInput) {
+        $('waHint').textContent = value ? 'Se mostrará en la tarjeta y en el texto.' :
+          'Ingresa el número o desactiva WhatsApp para poder copiar.';
+        if (!input.value.trim()) warning = '';
+      }
+    }
+    if (value) {
+      // Una misma línea puede recibir llamadas y también mensajes.
+      const normalized = value.replace(/^\+56/,'').replace(/\D/g,'');
+      const key = (whatsapp ? 'chat:' : 'voz:') + normalized;
+      if (seen.has(key)) {
+        warning = 'Número repetido. Elige otro o quita esta fila.';
+        value = '';
+      } else seen.add(key);
+    }
+    error(target,err,warning);
+    numbers.push({kind,value,whatsapp,index});
+  }
+  const voiceCount = numbers.length - counts.whatsapp;
+  for (const line of numbers) {
+    line.repeated = counts[line.kind] > 1;
+    const base = line.kind === 'anexo' && voiceCount === 1 ? 'Fono' : contactTitles[line.kind];
+    line.title = base + (line.repeated ? ' ' + line.index : '') + (line.whatsapp ? ' (solo mensajes)' : '');
+  }
   return numbers;
 }
 function reconcileCoverage(changed) {
@@ -1512,7 +1751,9 @@ function renderPng(valid,numbers) {
   }
   cardPng.alt = canvas.getAttribute('aria-label');
   cardPng.src = source;
-  const suffix = numbers.filter(n => !n.whatsapp).map(n => n.title === 'Alto' ? 'alto_' + n.value : n.value.slice(-4)).join('_');
+  const codes = numbers.filter(n => n.kind === 'anexo' || n.kind === 'alto');
+  const suffix = codes.length > 3 ? codes.length + '_lineas' :
+    codes.map(n => n.kind === 'alto' ? 'alto_' + n.value : n.value.slice(-4)).join('_') || 'fono';
   download.download = (isChief ? 'CCDSur_JT_' : 'CCDSur_') + simplify(cleanName()).replaceAll(' ','_') + '_' + suffix + '.png';
   download.href = source;
   download.removeAttribute('aria-disabled');
@@ -1532,6 +1773,8 @@ function fitSheet() {
 new ResizeObserver(fitSheet).observe(sheet);
 function mountImageDocument() {
   const frame = make('iframe');
+  sheet.style.aspectRatio = canvas.width + ' / ' + canvas.height;
+  frame.style.height = canvas.height + 'px';
   frame.id = 'copyDocument';
   frame.title = 'Tarjeta PNG para copiar con el teclado. ' + cardPng.alt;
   frame.setAttribute('sandbox','');
@@ -1580,7 +1823,7 @@ function showCard(mode = 'zoom') {
     help.textContent = 'Mantén pulsada la tarjeta para ver las opciones de imagen de tu teléfono.';
     tip.textContent = 'Si el visor no ofrece estas opciones, abre el HTML descargado en el navegador.';
   } else {
-    help.textContent = 'PNG · 1600 × 567 px';
+    help.textContent = $('format').textContent;
   }
   $('expandedCard').src = cardPng.src;
   $('expandedCard').alt = cardPng.alt;
@@ -1688,9 +1931,13 @@ editor.addEventListener('submit', event => event.preventDefault());
 editor.addEventListener('input', event => {
   if (event.target === employee || event.target === $('customName')) {
     waToggle.checked = false;
-    waInput.value = '';
+    $('directPhone').value = '';
+    for (const row of extraRows()) if (row.dataset.kind === 'fono') row.remove();
   }
-  if (event.target === waToggle && !waToggle.checked) waInput.value = '';
+  if (!waToggle.checked) {
+    waInput.value = '';
+    $('extraWhatsapp').replaceChildren();
+  }
   if (event.target.name === 'coverage') reconcileCoverage(event.target);
   if (event.target.name === 'coverage' || event.target === $('towns')) zonesEdited = true;
   if (event.target === extension || event.target === $('customExtension')) extensionEdited = true;
@@ -1704,11 +1951,15 @@ editor.addEventListener('input', event => {
   }
   update();
   if (event.target === waToggle && waToggle.checked) waInput.focus();
+  if (event.target.matches('.extra-contact select') && event.target.value === OTHER) {
+    event.target.closest('.extra-contact').querySelector('.manual-phone input').focus();
+  }
 });
-$('customExtension').addEventListener('change', () => {
-  const number = extensionDigits();
-  if (/^[0-9]{4}$/.test(number)) $('customExtension').value = number;
-  update();
+editor.addEventListener('change', event => {
+  const field = event.target;
+  if (!field.matches('.manual-phone input')) return;
+  const number = extensionDigits(field);
+  if (/^[0-9]{4}$/.test(number)) field.value = number;
 });
 $('reset').addEventListener('click', () => {
   drafts.delete(isChief);
